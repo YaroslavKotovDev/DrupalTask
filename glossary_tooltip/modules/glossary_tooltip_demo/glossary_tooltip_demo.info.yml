@@ -1,0 +1,9 @@
+name: 'Glossary Tooltip Demo'
+type: module
+description: 'Creates sample glossary terms and a demo page for testing the Glossary Tooltip module.'
+core_version_requirement: ^8 || ^9 || ^10 || ^11
+package: Custom
+dependencies:
+  - glossary_tooltip:glossary_tooltip
+  - drupal:node
+  - drupal:taxonomy

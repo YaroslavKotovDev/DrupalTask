@@ -1,0 +1,7 @@
+name: 'Glossary Tooltip'
+type: module
+description: 'Highlights glossary terms in page content and shows their descriptions as tooltips on hover or tap.'
+core_version_requirement: ^8 || ^9 || ^10 || ^11
+package: Custom
+dependencies:
+  - drupal:taxonomy

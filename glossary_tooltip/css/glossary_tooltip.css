@@ -1,0 +1,94 @@
+.glossary-tooltip-term {
+  color: #2D7D6B;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  display: inline;
+}
+
+.glossary-tooltip-term:focus {
+  outline: 2px solid #2D7D6B;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.glossary-tooltip-popup {
+  position: absolute;
+  z-index: 9999;
+  width: 291px;
+  background-color: #2D7D6B;
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 16px 16px 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+  display: none;
+  pointer-events: auto;
+}
+
+.glossary-tooltip-popup.is-visible {
+  display: block;
+}
+
+.glossary-tooltip-description {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.glossary-tooltip-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.glossary-tooltip-read-more:hover,
+.glossary-tooltip-read-more:focus {
+  text-decoration: underline;
+  color: #ffffff;
+  outline: none;
+}
+
+.glossary-tooltip-read-more::after {
+  content: '';
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  background-color: #ffffff;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cline x1='10' y1='14' x2='21' y2='3'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/%3E%3Cpolyline points='15 3 21 3 21 9'/%3E%3Cline x1='10' y1='14' x2='21' y2='3'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  flex-shrink: 0;
+}
+
+.glossary-tooltip-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.glossary-tooltip-popup.arrow-top .glossary-tooltip-arrow {
+  top: -9px;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-bottom: 9px solid #2D7D6B;
+}
+
+.glossary-tooltip-popup.arrow-bottom .glossary-tooltip-arrow {
+  bottom: -9px;
+  border-left: 13px solid transparent;
+  border-right: 13px solid transparent;
+  border-top: 9px solid #2D7D6B;
+}

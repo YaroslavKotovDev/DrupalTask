@@ -1,0 +1,78 @@
+<?php
+
+use Drupal\taxonomy\Entity\Term;
+use Drupal\node\Entity\Node;
+
+function glossary_tooltip_demo_install(): void {
+  $terms = [
+    [
+      'name' => 'Arthritis',
+      'description' => 'A condition causing painful inflammation and stiffness of the joints, typically worsening with age.',
+    ],
+    [
+      'name' => 'Heart disease',
+      'description' => 'Heart disease describes a range of conditions that affect the heart, including coronary artery disease, arrhythmias, and congenital heart defects. It remains one of the leading causes of death worldwide.',
+    ],
+    [
+      'name' => 'Diabetes',
+      'description' => 'A chronic condition that affects how your body turns food into energy. The body either does not produce enough insulin or cannot effectively use the insulin it produces, leading to elevated blood sugar levels.',
+    ],
+    [
+      'name' => 'Obesity',
+      'description' => 'A complex disease involving an excessive amount of body fat that significantly increases the risk of other diseases such as heart disease, diabetes, and certain cancers.',
+    ],
+    [
+      'name' => 'Nutrition',
+      'description' => 'The process of providing or obtaining the food necessary for health and growth.',
+    ],
+  ];
+
+  foreach ($terms as $data) {
+    Term::create([
+      'vid' => 'glossary',
+      'name' => $data['name'],
+      'description' => [
+        'value' => $data['description'],
+        'format' => 'plain_text',
+      ],
+      'status' => 1,
+    ])->save();
+  }
+
+  $body = <<<HTML
+<p>Owning a dog means keeping a close eye on your dog's body score throughout all stages of life.
+This can decrease the risk of health problems associated with owning an overweight dog.
+These include arthritis, heart disease and even diabetes, which not only mean large vet bills
+but an unhappy, uncomfortable dog — more reason than ever to get them in shape!</p>
+
+<p>Like people, each dog processes their food in a slightly different way depending on age and
+activity level. If your dog gets more calories than they need, those excess calories may be
+stored as fat, which in the worst case can lead to obesity. Proper nutrition is key to
+maintaining an ideal weight and preventing these conditions.</p>
+
+<p>Learning how to assess your pet's condition regularly, combined with appropriate nutrition
+and exercise, is the best way to ensure long-term health and wellbeing.</p>
+HTML;
+
+  Node::create([
+    'type' => 'article',
+    'title' => 'Glossary Tooltip — Demo Page',
+    'body' => [
+      'value' => $body,
+      'format' => 'basic_html',
+    ],
+    'status' => 1,
+  ])->save();
+}
+
+function glossary_tooltip_demo_uninstall(): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  foreach ($storage->loadByProperties(['vid' => 'glossary']) as $term) {
+    $term->delete();
+  }
+
+  $node_storage = \Drupal::entityTypeManager()->getStorage('node');
+  foreach ($node_storage->loadByProperties(['title' => 'Glossary Tooltip — Demo Page']) as $node) {
+    $node->delete();
+  }
+}

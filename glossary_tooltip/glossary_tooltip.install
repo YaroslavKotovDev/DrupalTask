@@ -1,0 +1,15 @@
+<?php
+
+use Drupal\taxonomy\Entity\Vocabulary;
+
+function glossary_tooltip_install(): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_vocabulary');
+
+  if (!$storage->load('glossary')) {
+    Vocabulary::create([
+      'vid' => 'glossary',
+      'name' => 'Glossary',
+      'description' => 'Glossary terms with descriptions for tooltip display.',
+    ])->save();
+  }
+}

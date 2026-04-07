@@ -1,0 +1,8 @@
+langcode: en
+status: true
+dependencies: {}
+name: Glossary
+vid: glossary
+description: 'Glossary terms with descriptions for tooltip display.'
+hierarchy: 0
+weight: 0

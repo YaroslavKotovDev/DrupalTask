@@ -1,0 +1,14 @@
+<?php
+
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+
+function glossary_tooltip_node_view(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, string $view_mode): void {
+  if ($view_mode !== 'full') {
+    return;
+  }
+
+  $build['#post_render'][] = [\Drupal::service('glossary_tooltip.processor'), 'processHtml'];
+  $build['#attached']['library'][] = 'glossary_tooltip/tooltip';
+  $build['#cache']['tags'][] = 'taxonomy_term_list';
+}
